@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>appointment-form</title>
+
+    <link rel="stylesheet" href="./styles1.css" />
+  </head>
+  <body>
+    <div class="container">
+        <form id="form1">
+            <h2 id="topic">PATIENT INFORMATION</h2>
+            <input type="text" id="first_name" placeholder="Firstname" required />
+            <input type="text" id="last_name" placeholder="Lastname" required />
+            
+            <div class="form-field">
+              <label>Gender :</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="gender" value="Male" required />
+                  Male
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="gender" value="Female" />
+                  Female
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="gender" value="Other" />
+                  Other
+                </label>
+              </div>
+            </div>
+          
+            <div class="form-row">
+              <div class="form-field">
+                <label>Enter date of birth :</label>
+                <input type="text" id="date_of_birth" placeholder="dd-mm-yyyy" onfocus="(this.type='date')" onblur="if(!this.value)this.type='text'" required />
+              </div>
+              <div class="form-field">
+                <label>Enter Patient Id <span class="optional">(optional)</span> :</label>
+                <input type="text" id="patient_id" placeholder="If visiting again" />
+              </div>
+            </div>
+          
+            <div class="btn-container">
+              <button type="button" id="next1" class="next-btn">Next</button>
+            </div>
+          </form>
+      <form id="form2">
+        <h2 id="topic"><big>CONTACT INFORMATION</big></h2>
+        <label><big>Mobile Number :</big></label>
+        <input
+          type="tel"
+          id="mobile"
+          name="mobile"
+          pattern="^[0-9]{10}$"
+          placeholder="XXXXXXXXXX"
+          required
+        />
+        <label for="email"><big>Enter your email:</big></label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="example@gmail.com"
+        />
+        <label><big>Street Adress:</big></label>
+        <input type="text" id="street_address" placeholder="house no, street name, area name," />
+        <label><big>City:</big></label>
+        <input type="text" id="city" placeholder="Lucknow" />
+        <label><big>State:</big></label>
+        <input type="text" id="state" placeholder="Uttar Pradesh" />
+        <div class="btn-container">
+          <button type="button" id="back1">Back</button>
+          <button type="button" id="next2">Next</button>
+        </div>
+      </form>
+      <form id="form3">
+        <h2 id="topic"><big>PREFRENCE</big></h2>
+        <label for="department"
+          ><big>Choose the department you want to visit:</big></label
+        >
+        <br />
+        <select id="department">
+          <option value="Cardiologist">Cardiologist</option>
+          <option value="Physician">Physician</option>
+          <option value="Oncology">Oncology</option>
+          <option value="Gynecology">Gynecology</option>
+          <option value="Health check-up">Health check-up</option>
+        </select>
+        <br />
+        <label for="doctor"
+          ><big>Select your preferred doctor, if any:</big></label
+        >
+        <br />
+        <select id="doctor">
+          <option value="">Select a doctor</option>
+        </select>
+        <br />
+        <label for="appointment_date"><big>Choose your appointment date:</big></label>
+        <br />
+        <input type="date" id="appointment_date" required />
+        <br />
+        <label><big>Choose the time-slot you want to visit in:</big></label>
+        <br />
+        <div class="button-container">
+          <button class="time-btn" id="morning-btn" type="button" data-time="9:00 AM" data-end-time="12:00 PM">
+            Morning (9am - 12pm)
+          </button>
+          <button class="time-btn" id="noon-btn" type="button" data-time="1:00 PM" data-end-time="4:00 PM">
+            Noon (1pm - 4pm)
+          </button>
+          <button class="time-btn" id="evening-btn" type="button" data-time="5:00 PM" data-end-time="9:00 PM">
+            Evening (5pm - 9pm)
+          </button>
+        </div>
+        <label for="visit_reason"><big>Reason for visit:</big></label>
+        <input type="text" id="visit_reason" placeholder="Routine check-up, consultation, follow-up..." />
+        <p id="appointment-status" style="display:none; margin-top:14px; color:#d93025;"></p>
+
+        <div class="btn-container">
+          <button type="button" id="back2">Back</button>
+          <button type="submit" id="submit-appointment">Submit</button>
+        </div>
+      </form>
+
+      <div class="steprow">
+        <div id="progress"></div>
+        <div class="stepcol">Step 1</div>
+        <div class="stepcol">Step 2</div>
+        <div class="stepcol">Step 3</div>
+      </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+    <script src="../firebase-config.js"></script>
+    <script src="../auth.js"></script>
+    <script src="../shared-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

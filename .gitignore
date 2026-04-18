@@ -1,0 +1,74 @@
+# Firebase Configuration (SENSITIVE - DO NOT COMMIT)
+firebase-config.js
+.firebaserc
+firebase-debug.log
+.firebase/
+
+# Test Files (Local Testing Only)
+test_*.js
+test_runner.html
+run_all_tests.js
+PHASE6_TESTING_RESULTS.md
+PHASE7_DEPLOYMENT_READINESS.md
+PRODUCTION_READINESS_PLAN.md
+SECURITY_SETUP.md
+IMPLEMENTATION_COMPLETE.md
+
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+
+# Testing
+coverage/
+.nyc_output/
+
+# Build artifacts
+dist/
+build/
+
+# Firebase hosting cache
+public/
+.firebase/cache/
+
+# Local development
+localhost:*/
+*.local
+
+# Database backups (if any)
+*.backup
+*.sql
+
+# Secret files
+secrets/
+.secrets/
+config/private/
+
+# Testing artifacts
+test-results/
+test-coverage/

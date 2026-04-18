@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection: accessible by own user or staff
+    match /users/{uid} {
+      allow read, write: if request.auth.uid == uid || isStaff(request.auth.uid);
+    }
+
+    // HMS Data collections: staff can read/write all, patients can read their own
+    match /hms_data/{document=**} {
+      allow read, write: if isStaff(request.auth.uid);
+    }
+
+    // Custom helper function
+    function isStaff(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data.role == 'staff';
+    }
+  }
+}

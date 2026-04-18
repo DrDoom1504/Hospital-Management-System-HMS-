@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <title>Login page</title>
+  </head>
+  <body>
+    <div class="container">
+      <div class="sign-up-form">
+        <div class="form-image">
+          <p>
+            <q>Let food be thy medicine and <br /> medicine be thy food.</q>
+            <br />- Hippocrates
+          </p>
+          <img src="doctorimage.jpeg" alt="" />
+        </div>
+        <form class="form-content" id="login-form">
+          <div class="form-heading">
+            <img src="logo.png" alt="" />
+            <h1>Welcome Back</h1>
+          </div>
+          <div class="auth-mode-tabs">
+            <button type="button" class="auth-tab active" data-mode="staff">Staff Login</button>
+            <button type="button" class="auth-tab" data-mode="patient">Patient Login</button>
+            <button type="button" class="auth-tab" data-mode="signup">Patient Signup</button>
+          </div>
+
+          <div class="input-wrap">
+            <div class="input auth-name-field" style="display:none;">
+              <input type="text" id="auth-name" placeholder=" " autocapitalize="words" autocomplete="name" spellcheck="false" />
+              <div class="label">
+                <label for="auth-name">Full Name</label>
+              </div>
+            </div>
+
+            <div class="input">
+              <input type="text" id="auth-identifier" placeholder=" " autocapitalize="none" autocomplete="username" spellcheck="false" />
+              <div class="label">
+                <label id="auth-identifier-label" for="auth-identifier">Username or Email</label>
+              </div>
+            </div>
+
+            <div class="input">
+              <input type="password" id="auth-password" placeholder=" " autocapitalize="none" autocomplete="current-password" spellcheck="false" />
+              <div class="label">
+                <label for="auth-password">Password</label>
+              </div>
+            </div>
+
+            <p id="login-status" style="display:none; color:#c0392b; margin:0;"></p>
+            <button type="submit" id="auth-submit">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+    <script src="../firebase-config.js"></script>
+    <script src="../auth.js"></script>
+    <script src="../shared-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
